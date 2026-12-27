@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EncoreDrop — Concert Drop-Off Shuttle Booking</title>
+  <meta name="description" content="Skip post-concert cab surge pricing. Reserve a fixed-fare drop-only shuttle seat to Marathahalli, Mangala, and nearby hubs right when you book your concert ticket." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Background Ambience -->
+  <div class="bg-glow bg-glow-amber" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-emerald" aria-hidden="true"></div>
+
+  <!-- Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" data-nav="concerts">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="4" width="18" height="14" rx="3"></rect>
+            <path d="M3 11h18"></path>
+            <circle cx="7.5" cy="14.5" r="1"></circle>
+            <circle cx="16.5" cy="14.5" r="1"></circle>
+            <path d="M7 18v2"></path>
+            <path d="M17 18v2"></path>
+          </svg>
+        </span>
+        <span class="brand-text">Encore<strong>Drop</strong></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <button class="nav-btn active" data-view="concerts">Concerts</button>
+        <button class="nav-btn" data-view="calculator">Fare Compare</button>
+        <button class="nav-btn" data-view="tickets">
+          My Tickets
+          <span class="nav-badge" id="ticketCountBadge" hidden>0</span>
+        </button>
+        <button class="nav-btn" data-view="admin">Admin Hub</button>
+      </nav>
+
+      <div class="header-actions">
+        <span class="mode-pill" id="backendModePill" title="Persistence backend">Demo Mode</span>
+        <button class="btn btn-sm btn-ghost" id="howItWorksBtn" type="button">How it works</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ==================== CONCERTS VIEW ==================== -->
+    <section class="view active" id="view-concerts" aria-label="Upcoming concerts and shuttles">
+      <!-- Hero Section -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <div class="eyebrow">
+              <span class="pulse-dot" aria-hidden="true"></span>
+              Event-Only &bull; Drop-Only Night Shuttles
+            </div>
+            <h1>The show ends.<br /><span class="text-gradient">Your ride shouldn't cost 4&times;.</span></h1>
+            <p class="hero-sub">
+              Skip post-concert cab chaos, cancellations, and surge hikes. Reserve a guaranteed seat straight from the venue exit to major neighborhood hubs like <strong>Marathahalli</strong> and <strong>Mangala</strong>—then take a quick, safe auto home.
+            </p>
+            <div class="hero-cta-row">
+              <a href="#eventsSection" class="btn btn-primary btn-lg">Book a Shuttle Seat</a>
+              <button class="btn btn-outline btn-lg" type="button" data-view-jump="calculator">Compare Cab Surge</button>
+            </div>
+            <div class="hero-stats" id="heroStats">
+              <div class="stat-pill">
+                <strong id="statEvents">0</strong>
+                <span>Live Concerts</span>
+              </div>
+              <div class="stat-pill">
+                <strong id="statHubs">0</strong>
+                <span>Drop-Off Hubs</span>
+              </div>
+              <div class="stat-pill">
+                <strong>&#8377;149+</strong>
+                <span>Flat Shuttle Fare</span>
+              </div>
+              <div class="stat-pill">
+                <strong id="statBooked">0</strong>
+                <span>Riders Secured</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Quick Spotlight Card -->
+          <div class="hero-card">
+            <div class="hero-card-header">
+              <span class="tag tag-emerald">Sample Savings</span>
+              <span class="muted small">Post-concert 10:45 PM</span>
+            </div>
+            <div class="compare-mini">
+              <div class="compare-row bad">
+                <div>
+                  <div class="compare-label">Ride-Hailing Cab (3.1&times; surge)</div>
+                  <div class="compare-meta">~42 min wait &bull; frequent cancellations</div>
+                </div>
+                <div class="compare-price">&#8377;980</div>
+              </div>
+              <div class="compare-divider">vs</div>
+              <div class="compare-row good">
+                <div>
+                  <div class="compare-label">EncoreDrop to Marathahalli</div>
+                  <div class="compare-meta">Gate 3 Exit &bull; 10:45 PM wave &bull; Guaranteed seat</div>
+                </div>
+                <div class="compare-price">&#8377;199</div>
+              </div>
+            </div>
+            <div class="hero-card-footer">
+              <div>
+                <div class="small muted">Last-mile handoff</div>
+                <div class="foot-note">Auto stand located right at every drop-off hub</div>
+              </div>
+              <span class="savings-chip">Save &#8377;781</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Filters & Event List -->
+      <section class="section" id="eventsSection">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Upcoming Concerts &amp; Event Shuttles</h2>
+              <p class="muted">Bundle a drop-off seat directly with your concert ticket or book shuttle-only if you already have passes.</p>
+            </div>
+            <div class="filter-bar">
+              <div class="search-box">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input type="search" id="searchInput" placeholder="Search artist, venue, or hub (e.g. Marathahalli)..." aria-label="Search concerts or drop-off hubs" />
+              </div>
+              <select id="hubFilter" aria-label="Filter by drop-off hub">
+                <option value="all">All drop-off hubs</option>
+              </select>
+              <select id="categoryFilter" aria-label="Filter by event type">
+                <option value="all">All event types</option>
+                <option value="Concert">Concerts</option>
+                <option value="Festival">Festivals</option>
+                <option value="Comedy">Live Comedy</option>
+                <option value="Sports">Sports / Arena</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="event-grid" id="eventGrid"></div>
+          <div class="empty-state" id="emptyEvents" hidden>
+            <h3>No matching concerts found</h3>
+            <p class="muted">Try clearing your search or selecting a different drop-off hub.</p>
+            <button class="btn btn-outline" id="clearFiltersBtn" type="button">Clear Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Drop-Off Hubs Network -->
+      <section class="section section-alt">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <h2>Safe Neighborhood Drop-Off Hubs</h2>
+              <p class="muted">One-way express routes from the venue exit to well-lit transit hubs with active auto stands.</p>
+            </div>
+          </div>
+          <div class="hub-grid" id="hubNetworkGrid"></div>
+        </div>
+      </section>
+    </section>
+
+    <!-- ==================== FARE CALCULATOR VIEW ==================== -->
+    <section class="view" id="view-calculator" aria-label="Cab surge vs shuttle fare calculator">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Cab Surge vs. EncoreDrop Calculator</h2>
+            <p class="muted">See how much you save on a concert night—even when splitting a cab with friends.</p>
+          </div>
+        </div>
+
+        <div class="calc-layout">
+          <div class="card calc-controls">
+            <div class="form-group">
+              <label for="calcHub">Drop-off Hub</label>
+              <select id="calcHub"></select>
+            </div>
+
+            <div class="form-group">
+              <label for="calcSurge">
+                Post-Event Cab Surge Multiplier
+                <span class="label-value" id="calcSurgeLabel">2.8&times;</span>
+              </label>
+              <input type="range" id="calcSurge" min="1.2" max="4.5" step="0.1" value="2.8" />
+              <div class="range-marks">
+                <span>1.2&times; Normal</span>
+                <span>2.5&times; Busy</span>
+                <span>4.5&times; Peak Exit</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="calcPassengers">
+                Number of Friends Going Together
+                <span class="label-value" id="calcPassLabel">2 riders</span>
+              </label>
+              <input type="range" id="calcPassengers" min="1" max="6" step="1" value="2" />
+              <div class="range-marks">
+                <span>1 solo</span>
+                <span>3</span>
+                <span>6 (2 cabs)</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="calcAuto">Estimated Last-Mile Auto Fare (Hub &rarr; Home)</label>
+              <select id="calcAuto">
+                <option value="0">Walking distance (&#8377;0)</option>
+                <option value="45" selected>Short auto ride ~1.5 km (&#8377;45)</option>
+                <option value="80">Medium auto ride ~3 km (&#8377;80)</option>
+                <option value="120">Longer auto ride ~5 km (&#8377;120)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="card calc-results">
+            <div class="calc-winner" id="calcWinnerBanner"></div>
+
+            <div class="calc-bars">
+              <div class="bar-block">
+                <div class="bar-top">
+                  <span>Cab Service (<span id="calcCabCount">1 cab</span> &times; surge)</span>
+                  <strong id="calcCabTotal">&#8377;0</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill fill-danger" id="calcCabBar"></div>
+                </div>
+                <div class="small muted" id="calcCabNote"></div>
+              </div>
+
+              <div class="bar-block">
+                <div class="bar-top">
+                  <span>EncoreDrop Shuttle + Last-Mile Auto</span>
+                  <strong id="calcShuttleTotal">&#8377;0</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill fill-emerald" id="calcShuttleBar"></div>
+                </div>
+                <div class="small muted" id="calcShuttleNote"></div>
+              </div>
+            </div>
+
+            <div class="calc-breakdown">
+              <div class="breakdown-item">
+                <span class="muted small">Per person (Cab)</span>
+                <strong id="calcCabPerPerson">&#8377;0</strong>
+              </div>
+              <div class="breakdown-item">
+                <span class="muted small">Per person (Shuttle + Auto)</span>
+                <strong id="calcShuttlePerPerson">&#8377;0</strong>
+              </div>
+              <div class="breakdown-item highlight">
+                <span class="small">Total Savings</span>
+                <strong id="calcSavingsTotal">&#8377;0</strong>
+              </div>
+            </div>
+
+            <button class="btn btn-primary btn-full" type="button" id="calcBookNowBtn">Book Shuttle for This Hub</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MY TICKETS VIEW ==================== -->
+    <section class="view" id="view-tickets" aria-label="My booked shuttle passes">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>My Boarding Passes</h2>
+            <p class="muted">Show your pass code at the designated venue exit gate to board your shuttle.</p>
+          </div>
+          <div class="filter-bar">
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input type="search" id="ticketSearchInput" placeholder="Search booking ID, name, or hub..." aria-label="Search my tickets" />
+            </div>
+          </div>
+        </div>
+
+        <div class="tickets-list" id="ticketsList"></div>
+        <div class="empty-state" id="emptyTickets" hidden>
+          <h3>No shuttle passes booked yet</h3>
+          <p class="muted">Pick an upcoming concert and reserve your return seat before the surge hits.</p>
+          <button class="btn btn-primary" type="button" data-view-jump="concerts">Browse Concerts</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ADMIN / ORGANIZER HUB VIEW ==================== -->
+    <section class="view" id="view-admin" aria-label="Organizer and bus allocator dashboard">
+      <div class="container section">
+        <div class="section-head">
+          <div>
+            <h2>Organizer &amp; Auto-Bus Allocator</h2>
+            <p class="muted">Live demand monitoring by hub. Buses are automatically allocated at <strong>40 seats per bus</strong>.</p>
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" id="openAddEventBtn" type="button">+ Add Concert</button>
+            <button class="btn btn-ghost" id="resetDemoBtn" type="button">Reset Demo Data</button>
+          </div>
+        </div>
+
+        <!-- KPI Strip -->
+        <div class="kpi-grid" id="adminKpis"></div>
+
+        <!-- Route Allocation Table -->
+        <div class="card admin-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Route Demand &amp; Fleet Allocation</h3>
+              <p class="small muted">Shows booked seats, required buses, utilization, and consolidation advice for low-demand routes.</p>
+            </div>
+            <select id="adminEventFilter" aria-label="Filter routes by event">
+              <option value="all">All events</option>
+            </select>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Event</th>
+                  <th>Drop-Off Hub</th>
+                  <th>Departure Wave</th>
+                  <th>Booked / Capacity</th>
+                  <th>Utilization</th>
+                  <th>Buses Required</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="adminRoutesBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Passenger Check-In Manifest -->
+        <div class="card admin-panel">
+          <div class="panel-head">
+            <div>
+              <h3>Passenger Check-In Manifest</h3>
+              <p class="small muted">Gate staff can verify booking codes and mark riders as boarded in real time.</p>
+            </div>
+            <div class="search-box">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <path d="m21 21-4.3-4.3"></path>
+              </svg>
+              <input type="search" id="manifestSearchInput" placeholder="Search code, passenger, or hub..." aria-label="Search passenger manifest" />
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Passenger</th>
+                  <th>Event &amp; Wave</th>
+                  <th>Hub</th>
+                  <th>Seats</th>
+                  <th>Fare</th>
+                  <th>Check-In</th>
+                </tr>
+              </thead>
+              <tbody id="adminManifestBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>EncoreDrop</strong> &bull; Event-Only Drop-Off Shuttle Service
+        <p class="small muted">Interactive client-side demo built with HTML, CSS &amp; JavaScript. Bookings persist in your browser via <code>localStorage</code>.</p>
+      </div>
+      <div class="footer-links">
+        <button class="link-btn" type="button" data-view-jump="concerts">Concerts</button>
+        <button class="link-btn" type="button" data-view-jump="calculator">Fare Compare</button>
+        <button class="link-btn" type="button" data-view-jump="tickets">My Tickets</button>
+        <button class="link-btn" type="button" data-view-jump="admin">Admin Hub</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOOKING MODAL ==================== -->
+  <div class="modal-backdrop" id="bookingModal" hidden role="dialog" aria-modal="true" aria-labelledby="bookingModalTitle">
+    <div class="modal modal-lg">
+      <div class="modal-header">
+        <div>
+          <span class="tag tag-amber" id="bookingEventTag">Concert</span>
+          <h3 id="bookingModalTitle">Reserve Your Drop-Off Shuttle</h3>
+          <p class="small muted" id="bookingEventMeta"></p>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="bookingModal" aria-label="Close booking dialog">&times;</button>
+      </div>
+
+      <!-- Step Indicator -->
+      <div class="stepper" id="bookingStepper" aria-label="Booking progress">
+        <div class="step active" data-step="1"><span>1</span> Route &amp; Pass</div>
+        <div class="step" data-step="2"><span>2</span> Pick Seats</div>
+        <div class="step" data-step="3"><span>3</span> Details &amp; Pay</div>
+      </div>
+
+      <div class="modal-body">
+        <!-- Step 1: Ticket Bundle + Hub + Wave -->
+        <div class="booking-step" id="step-1">
+          <div class="bundle-toggle-card">
+            <div>
+              <strong>Include Concert Entry Ticket?</strong>
+              <p class="small muted">Add your show ticket together with your return bus seat, or switch off if you already bought one.</p>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="bundleConcertToggle" checked />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="form-group" id="concertTierGroup">
+            <label>Select Concert Ticket Tier</label>
+            <div class="tier-grid" id="concertTierGrid"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="bookingHubSelect">Select Your Drop-Off Hub</label>
+            <div class="hub-option-grid" id="bookingHubGrid"></div>
+          </div>
+
+          <div class="form-group">
+            <label>Choose Departure Wave (After Show Ends)</label>
+            <div class="wave-grid" id="bookingWaveGrid"></div>
+          </div>
+        </div>
+
+        <!-- Step 2: Seat Selection -->
+        <div class="booking-step" id="step-2" hidden>
+          <div class="seat-step-head">
+            <div>
+              <h4 id="seatBusLabel">Bus #1 &mdash; 40-Seater AC Express</h4>
+              <p class="small muted" id="seatWaveSummary"></p>
+            </div>
+            <div class="seat-legend">
+              <span><i class="swatch avail"></i> Available</span>
+              <span><i class="swatch sel"></i> Selected</span>
+              <span><i class="swatch booked"></i> Booked</span>
+            </div>
+          </div>
+
+          <div class="bus-shell" aria-label="Interactive bus seat map">
+            <div class="bus-front">
+              <span>FRONT &bull; ENTRY</span>
+              <span class="driver-icon">Driver</span>
+            </div>
+            <div class="seat-map" id="seatMap"></div>
+          </div>
+          <p class="small muted seat-limit-note">Select up to <strong>6 seats</strong> per booking. Seats hold together during checkout.</p>
+        </div>
+
+        <!-- Step 3: Passenger Details & Payment -->
+        <div class="booking-step" id="step-3" hidden>
+          <div class="checkout-grid">
+            <form id="passengerForm" novalidate>
+              <div class="form-group">
+                <label for="custName">Full Name *</label>
+                <input type="text" id="custName" placeholder="e.g. Ananya Rao" required />
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label for="custPhone">Mobile Number *</label>
+                  <input type="tel" id="custPhone" placeholder="e.g. 9876543210" maxlength="14" required />
+                </div>
+                <div class="form-group">
+                  <label for="custEmail">Email (for receipt)</label>
+                  <input type="email" id="custEmail" placeholder="ananya@example.com" />
+                </div>
+              </div>
+              <div class="form-group" id="externalTicketGroup" hidden>
+                <label for="extTicketRef">Existing Concert Ticket ID (optional)</label>
+                <input type="text" id="extTicketRef" placeholder="e.g. BMS-884192" />
+              </div>
+              <div class="form-group">
+                <label>Payment Method (Demo Simulation)</label>
+                <div class="pay-options">
+                  <label class="pay-pill active"><input type="radio" name="payMethod" value="UPI" checked /> UPI / GPay / PhonePe</label>
+                  <label class="pay-pill"><input type="radio" name="payMethod" value="Card" /> Debit / Credit Card</label>
+                  <label class="pay-pill"><input type="radio" name="payMethod" value="Wallet" /> Concert Wallet</label>
+                </div>
+              </div>
+              <div class="safety-note">
+                <strong>Safe Last-Mile Promise:</strong> Your boarding pass includes the exact pickup gate, bus number, drop-off landmark, and nearest 24/7 auto stand details.
+              </div>
+            </form>
+
+            <div class="order-summary" id="checkoutSummary"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <div class="footer-total">
+          <span class="small muted">Estimated Total</span>
+          <strong id="bookingLiveTotal">&#8377;0</strong>
+          <span class="small emerald-text" id="bookingLiveSavings"></span>
+        </div>
+        <div class="footer-btns">
+          <button class="btn btn-ghost" type="button" id="bookingBackBtn" hidden>Back</button>
+          <button class="btn btn-primary" type="button" id="bookingNextBtn">Select Seats &rarr;</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== BOARDING PASS MODAL ==================== -->
+  <div class="modal-backdrop" id="passModal" hidden role="dialog" aria-modal="true" aria-labelledby="passModalTitle">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <div>
+          <span class="tag tag-emerald">Booking Confirmed</span>
+          <h3 id="passModalTitle">Your Digital Boarding Pass</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="passModal" aria-label="Close boarding pass">&times;</button>
+      </div>
+      <div class="modal-body" id="passModalContent"></div>
+      <div class="modal-footer pass-footer">
+        <button class="btn btn-ghost" type="button" id="downloadPassBtn">Download Summary</button>
+        <div class="footer-btns">
+          <button class="btn btn-outline" type="button" id="printPassBtn">Print Pass</button>
+          <button class="btn btn-primary" type="button" data-close-modal="passModal">Done</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== ADD CONCERT MODAL (ADMIN) ==================== -->
+  <div class="modal-backdrop" id="addEventModal" hidden role="dialog" aria-modal="true" aria-labelledby="addEventModalTitle">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <div>
+          <span class="tag tag-amber">Organizer Tool</span>
+          <h3 id="addEventModalTitle">Add New Concert &amp; Shuttle Routes</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="addEventModal" aria-label="Close add concert modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <form id="addEventForm">
+          <div class="form-group">
+            <label for="newEvTitle">Concert / Event Name *</label>
+            <input type="text" id="newEvTitle" placeholder="e.g. Arijit Singh Live — Bangalore Night" required />
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newEvVenue">Venue *</label>
+              <input type="text" id="newEvVenue" placeholder="e.g. NICE Grounds" required />
+            </div>
+            <div class="form-group">
+              <label for="newEvGate">Pickup Gate *</label>
+              <input type="text" id="newEvGate" placeholder="e.g. Gate 2 Bus Bay" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newEvDate">Event Date *</label>
+              <input type="date" id="newEvDate" required />
+            </div>
+            <div class="form-group">
+              <label for="newEvEnd">Estimated End Time *</label>
+              <input type="time" id="newEvEnd" value="22:00" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="newEvCategory">Category</label>
+              <select id="newEvCategory">
+                <option value="Concert">Concert</option>
+                <option value="Festival">Festival</option>
+                <option value="Comedy">Comedy</option>
+                <option value="Sports">Sports</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="newEvSurge">Expected Cab Surge (&times;)</label>
+              <input type="number" id="newEvSurge" min="1.2" max="5" step="0.1" value="3.0" required />
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Select Drop-Off Hubs to Activate *</label>
+            <div class="checkbox-grid" id="newEvHubs"></div>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <span class="small muted">2 departure waves will be auto-generated per selected hub.</span>
+        <div class="footer-btns">
+          <button class="btn btn-ghost" type="button" data-close-modal="addEventModal">Cancel</button>
+          <button class="btn btn-primary" type="button" id="saveNewEventBtn">Create Event</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== HOW IT WORKS MODAL ==================== -->
+  <div class="modal-backdrop" id="howModal" hidden role="dialog" aria-modal="true" aria-labelledby="howModalTitle">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <div>
+          <span class="tag tag-emerald">Concept Overview</span>
+          <h3 id="howModalTitle">How EncoreDrop Works</h3>
+        </div>
+        <button class="icon-btn" type="button" data-close-modal="howModal" aria-label="Close guide">&times;</button>
+      </div>
+      <div class="modal-body">
+        <ol class="how-list">
+          <li>
+            <strong>Event-Only Dispatch</strong>
+            <p class="small muted">Shuttles run strictly on concert and mega-event nights—no wasted empty buses on regular days.</p>
+          </li>
+          <li>
+            <strong>Bundle at Ticket Checkout</strong>
+            <p class="small muted">Attendees reserve a drop-off seat alongside their concert ticket, or book shuttle-only using their existing pass.</p>
+          </li>
+          <li>
+            <strong>Staggered Exit Waves</strong>
+            <p class="small muted">Multiple departure waves (+15, +35, +55 min after show end) clear crowds smoothly from dedicated venue gates.</p>
+          </li>
+          <li>
+            <strong>Hub Drop + Safe Auto Handoff</strong>
+            <p class="small muted">Direct one-way drops to bright, busy hubs like <strong>Marathahalli</strong> and <strong>Mangala</strong>, where auto stands make the final 1–3 km home fast and affordable.</p>
+          </li>
+          <li>
+            <strong>Smart Auto-Bus Allocation</strong>
+            <p class="small muted">The organizer dashboard automatically calculates buses required (40 seats/bus) from live bookings and flags low-demand routes for consolidation.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <span class="small muted">Tip: Check out the <strong>Admin Hub</strong> tab to see live demand analytics!</span>
+        <button class="btn btn-primary" type="button" data-close-modal="howModal">Got it</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
