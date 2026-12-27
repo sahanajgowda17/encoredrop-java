@@ -36,6 +36,10 @@ public class EncoreDropApp {
 
     public static void main(String[] args) throws IOException {
         int port = DEFAULT_PORT;
+        String envPort = System.getenv("PORT");
+        if (envPort != null && !envPort.trim().isEmpty()) {
+            try { port = Integer.parseInt(envPort.trim()); } catch (NumberFormatException ignored) {}
+        }
         if (args.length > 0) {
             try { port = Integer.parseInt(args[0]); } catch (NumberFormatException ignored) {}
         }
